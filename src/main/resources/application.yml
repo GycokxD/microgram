@@ -1,0 +1,38 @@
+server:
+  port: 8089
+spring:
+  application:
+    name: "Microgram"
+  freemarker:
+    expose-session-attributes: true
+
+  datasource:
+    url: jdbc:h2:./db/test;AUTO_SERVER=TRUE
+    username: root
+    password: qwerty
+    driver-class-name: org.h2.Driver
+  liquibase:
+    change-log: classpath:/db/master.yml
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        generate_statistics: false
+        format_sql: true
+        show_sql: false
+
+logging:
+  file:
+    path: logs
+  level:
+    root: info
+    org:
+      hibernate:
+        type: error
+        stat: error
+      springframework:
+        security: error
+    web: error
+    sql: error
