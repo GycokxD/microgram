@@ -3,6 +3,9 @@ server:
 spring:
   application:
     name: "Microgram"
+  mvc:
+      static-path-pattern: /static/**
+
   freemarker:
     expose-session-attributes: true
 

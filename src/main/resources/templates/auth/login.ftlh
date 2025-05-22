@@ -1,5 +1,13 @@
 <#import "../layout.ftlh" as layout>
 <@layout.layout title="Log In">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    </style>
     <div class="card">
         <div class="logo">Microgram</div>
     </div>

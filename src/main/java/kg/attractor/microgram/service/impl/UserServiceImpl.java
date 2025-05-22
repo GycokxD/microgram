@@ -8,6 +8,7 @@ import kg.attractor.microgram.repository.UserRepository;
 import kg.attractor.microgram.service.RoleService;
 import kg.attractor.microgram.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -37,7 +38,25 @@ public class UserServiceImpl implements UserService {
         } else {
             throw new EmailAlreadyRegisteredException();
         }
+    }
 
+    @Override
+    public UserDto getUserByEmail(String name) {
+        User user = userRepository.findByEmail(name).orElse(null);
+        return UserDto.builder()
+                .username(user.getUsername())
+                .email(user.getEmail())
+                .fullName(user.getFullName())
+                .bio(user.getBio())
+                .avatarUrl(user.getAvatarUrl())
+                .roleId(user.getRole().getId())
+                .build();
+    }
 
+    @Override
+    public void saveImage(String s, Authentication auth) {
+        User user = userRepository.findByEmail(auth.getName()).orElse(null);
+        user.setAvatarUrl(s);
+        userRepository.save(user);
     }
 }

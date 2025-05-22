@@ -1,6 +1,14 @@
 <#import "../layout.ftlh" as layout>
 <#import "/spring.ftl" as spring>
 <@layout.layout title="Sign Up">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    </style>
     <div class="card">
         <div class="logo">Microgram</div>
     </div>

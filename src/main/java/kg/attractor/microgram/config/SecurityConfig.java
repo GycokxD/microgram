@@ -29,7 +29,7 @@ public class SecurityConfig {
                 .formLogin(login -> login
                         .loginPage("/auth/login")
                         .loginProcessingUrl("/auth/login")
-                        .defaultSuccessUrl("/")
+                        .defaultSuccessUrl("/profile")
                         .failureUrl("/auth/login?error=true")
 //                        .successHandler()
                         .permitAll())
