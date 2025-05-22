@@ -1,0 +1,13 @@
+package kg.attractor.microgram.service;
+
+import kg.attractor.microgram.dto.PostDto;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
+
+public interface PostService {
+    void createPost(MultipartFile file, String caption, Authentication auth);
+
+    List<PostDto> getPostsByUserEmail(String email);
+}

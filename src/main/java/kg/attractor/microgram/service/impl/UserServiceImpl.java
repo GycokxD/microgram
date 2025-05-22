@@ -59,4 +59,8 @@ public class UserServiceImpl implements UserService {
         user.setAvatarUrl(s);
         userRepository.save(user);
     }
+    @Override
+    public User findUserByEmail(String email) {
+        return userRepository.findByEmail(email).orElse(null);
+    }
 }
