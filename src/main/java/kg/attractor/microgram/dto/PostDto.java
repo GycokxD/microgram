@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PostDto {
+    private Long id;
     private Long userId;
     private String imageUrl;
     private String caption;

@@ -62,7 +62,7 @@
                 <div class="col-4">
                     <img src="/images/${post.imageUrl}" class="gallery-img" alt="post" data-bs-toggle="modal"
                          data-bs-target="#postModal" data-img="/images/${post.imageUrl}"
-                         data-caption="${post.caption!""}">
+                         data-caption="${post.caption!""}" data-post-id="${post.id}">
                 </div>
             </#list>
 
@@ -88,9 +88,14 @@
                             <p class="mb-1"><strong>user2:</strong> 🔥🔥🔥</p>
                         </div>
 
-                        <form id="commentForm" class="mt-auto">
+                        <form id="commentForm" class="mt-auto" action="/comment" method="post">
+                            <#if _csrf??>
+                                <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}"
+                                       value="${(_csrf.token)!'csrf-token'}"/>
+                            </#if>
                             <div class="input-group">
-                                <input type="text" class="form-control" id="commentInput"
+                                <input type="hidden" value="" id="comment-post-id" name="postId">
+                                <input type="text" class="form-control" id="commentInput" name="content"
                                        placeholder="Добавьте комментарий..." required>
                                 <button class="btn btn-primary" type="submit">Отправить</button>
                             </div>
@@ -156,11 +161,13 @@
         const modal = document.getElementById('postModal');
         const modalImage = document.getElementById('modalImage');
         const modalCaption = document.getElementById('modalCaption');
+        const modalPostId = document.getElementById('comment-post-id')
 
         modal.addEventListener('show.bs.modal', event => {
             const trigger = event.relatedTarget;
             const imgSrc = trigger.getAttribute('data-img');
             const caption = trigger.getAttribute('data-caption');
+            modalPostId.value = trigger.getAttribute('data-post-id');
             modalImage.src = imgSrc;
             modalCaption.textContent += caption;
         });

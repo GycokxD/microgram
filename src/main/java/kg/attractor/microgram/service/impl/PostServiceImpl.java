@@ -1,6 +1,9 @@
 package kg.attractor.microgram.service.impl;
 
+import jakarta.validation.Valid;
+import kg.attractor.microgram.dto.CommentDto;
 import kg.attractor.microgram.dto.PostDto;
+import kg.attractor.microgram.exceptions.PostNotFoundException;
 import kg.attractor.microgram.models.Post;
 import kg.attractor.microgram.repository.PostRepository;
 import kg.attractor.microgram.service.PostService;
@@ -38,11 +41,17 @@ public class PostServiceImpl implements PostService {
         return posts.stream()
                 .map(p ->
                         PostDto.builder()
+                                .id(p.getId())
                                 .userId(p.getUser().getId())
                                 .createdAt(p.getCreatedAt())
                                 .caption(p.getCaption())
                                 .imageUrl(p.getImageUrl())
                         .build())
                 .toList();
+    }
+
+    @Override
+    public Post findPostById(Long postId) {
+        return postRepository.findById(postId).orElseThrow(PostNotFoundException::new);
     }
 }
