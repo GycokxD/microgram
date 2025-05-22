@@ -10,7 +10,22 @@ public interface UserService {
 
     UserDto getUserByEmail(String name);
 
+    User findUserByEmail(String email);
+
+    UserDto getUserByUsername(String username);
+
+    UserDto getUserById(Long id);
+
     void saveImage(String s, Authentication auth);
 
-    User findUserByEmail(String email);
+
+    void followUser(String followerEmail, String followedUsername);
+
+    void unfollowUser(String followerEmail, String followedUsername);
+
+    int getPostCount(String email);
+
+    int getFollowerCount(String email);
+
+    int getFollowingCount(String email);
 }

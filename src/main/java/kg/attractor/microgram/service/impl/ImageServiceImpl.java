@@ -17,20 +17,20 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class ImageServiceImpl implements ImageService {
     private final UserService userService;
+    private final FileUtil fileUtil;
     private final String PATH = "images/";
 
     @Override
     public void saveImage(MultipartFile file, Authentication auth) {
-        log.info("Saving image");
-        FileUtil fu = new FileUtil();
-        userService.saveImage(fu.saveUploadFile(file, PATH), auth);
+        log.info("Saving image for user {}", auth.getName());
+        String imageName = fileUtil.saveUploadFile(file, PATH);
+        userService.saveImage(imageName, auth);
     }
 
     @Override
     public ResponseEntity<?> findByName(String imageName) {
         log.info("Finding image by name {}", imageName);
-        return new FileUtil().getOutputFile(imageName, "images/", MediaType.IMAGE_JPEG);
+        return fileUtil.getOutputFile(imageName, PATH, MediaType.IMAGE_JPEG);
     }
-
 }
 

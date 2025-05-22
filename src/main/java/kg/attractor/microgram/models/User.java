@@ -29,21 +29,24 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Column(name = "full_name")
     private String fullName;
 
+    @Column
     private String bio;
 
+    @Column(name = "avatar_url")
     private String avatarUrl;
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false)
-    private LocalDateTime createdAt;
 
     @ManyToOne
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
 
-    @Column(nullable = false)
-    private boolean enabled = true;
+    @Column
+    private boolean enabled;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
 
     @ManyToMany
     @JoinTable(
@@ -56,9 +59,8 @@ public class User {
     @ManyToMany(mappedBy = "followers")
     private List<User> following = new ArrayList<>();
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    private List<Post> posts = new ArrayList<>();
-
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    private List<Comment> comments = new ArrayList<>();
+    @PrePersist
+    public void prePersist() {
+        createdAt = LocalDateTime.now();
+    }
 }
