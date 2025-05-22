@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002 insert into roles
+      author: chagaiNikita
+      changes:
+        - sql:
+            sql: |
+              insert into roles (name)
+              values ('user')
