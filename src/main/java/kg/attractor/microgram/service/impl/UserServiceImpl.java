@@ -13,6 +13,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
@@ -129,5 +131,19 @@ public class UserServiceImpl implements UserService {
     public int getFollowingCount(String email) {
         User user = userRepository.findByEmail(email).orElseThrow();
         return user.getFollowing().size();
+    }
+
+    @Override
+    public List<UserDto> getAllUsers() {
+        return userRepository.findAll().stream()
+                .map(user -> UserDto.builder()
+                        .username(user.getUsername())
+                        .email(user.getEmail())
+                        .fullName(user.getFullName())
+                        .bio(user.getBio())
+                        .avatarUrl(user.getAvatarUrl())
+                        .roleId(user.getRole().getId())
+                        .build())
+                .toList();
     }
 }

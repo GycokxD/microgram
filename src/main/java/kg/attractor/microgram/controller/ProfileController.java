@@ -22,6 +22,12 @@ public class ProfileController {
     private final UserService userService;
     private final PostService postService;
 
+    @GetMapping("search")
+    public String search(Model model) {
+        model.addAttribute("users", userService.getAllUsers());
+        return "search/search";
+    }
+
     @GetMapping("/profile")
     public String showOwnProfile(Authentication authentication, Model model) {
         String email = authentication.getName();

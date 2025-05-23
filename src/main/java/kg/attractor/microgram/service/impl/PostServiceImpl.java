@@ -46,6 +46,7 @@ public class PostServiceImpl implements PostService {
                         .createdAt(p.getCreatedAt())
                         .caption(p.getCaption())
                         .imageUrl(p.getImageUrl())
+                        .likeCount(getLikeCount(p.getId()))
                         .build())
                 .toList();
     }
@@ -72,16 +73,13 @@ public class PostServiceImpl implements PostService {
         if (!post.getLikes().contains(user)) {
             post.getLikes().add(user);
             postRepository.save(post);
+        } else {
+            post.getLikes().remove(user);
+            postRepository.save(post);
         }
     }
 
-    @Override
-    public void unlikePost(Long postId, String email) {
-        Post post = postRepository.findById(postId).orElseThrow(PostNotFoundException::new);
-        User user = userService.findUserByEmail(email);
-        post.getLikes().remove(user);
-        postRepository.save(post);
-    }
+
 
     @Override
     public int getLikeCount(Long postId) {

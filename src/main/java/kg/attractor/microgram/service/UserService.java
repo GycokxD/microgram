@@ -5,6 +5,8 @@ import kg.attractor.microgram.dto.UserDto;
 import kg.attractor.microgram.models.User;
 import org.springframework.security.core.Authentication;
 
+import java.util.List;
+
 public interface UserService {
     void registerUser(UserDto userDto);
 
@@ -28,4 +30,6 @@ public interface UserService {
     int getFollowerCount(String email);
 
     int getFollowingCount(String email);
+
+    List<UserDto> getAllUsers();
 }

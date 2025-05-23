@@ -15,4 +15,5 @@ public class PostDto {
     private String imageUrl;
     private String caption;
     private LocalDateTime createdAt;
+    private int likeCount;
 }

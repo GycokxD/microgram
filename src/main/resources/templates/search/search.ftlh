@@ -14,7 +14,12 @@
                 <#list users as user>
                     <div class="col-md-4 mb-3">
                         <div class="card animate__animated animate__fadeIn">
-                            <img src="${(user.avatarUrl)!'/images/default-avatar.png'}" class="card-img-top rounded-circle mx-auto mt-3" alt="Avatar" style="width: 100px; height: 100px; object-fit: cover;">
+                            <#if user.avatarUrl??>
+                                <img src="/images/${user.avatarUrl}" class="card-img-top rounded-circle mx-auto mt-3" alt="Avatar" style="width: 100px; height: 100px; object-fit: cover;">
+                                <#else>
+                                    <img src="/static/images/gender-neutral-user--v2.png" class="card-img-top rounded-circle mx-auto mt-3" alt="Avatar" style="width: 100px; height: 100px; object-fit: cover;">
+                            </#if>
+
                             <div class="card-body text-center">
                                 <h5 class="card-title">${user.fullName!user.username}</h5>
                                 <a href="/profile/${user.username}" class="btn btn-primary"><i class="bi bi-person"></i> View Profile</a>

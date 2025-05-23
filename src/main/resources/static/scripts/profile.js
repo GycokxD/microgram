@@ -4,12 +4,17 @@
     const modalCaption = document.getElementById('modalCaption');
     const modalPostId = document.getElementById('comment-post-id');
     const commentList = document.getElementById('commentList');
+    const likeForm = document.getElementById("likeForm");
+    const likeButton = document.getElementById('likeButton');
 
     modal.addEventListener('show.bs.modal', async event => {
     const trigger = event.relatedTarget;
     const imgSrc = trigger.getAttribute('data-img');
     const caption = trigger.getAttribute('data-caption');
     const postId = trigger.getAttribute('data-post-id');
+    const likeCount = trigger.getAttribute("data-like-count");
+    document.getElementById('likeCount').textContent = likeCount + " лайков";
+    likeForm.action = `posts/like/${postId}`;
     modalPostId.value = postId;
     modalImage.src = imgSrc;
     modalCaption.textContent += caption;

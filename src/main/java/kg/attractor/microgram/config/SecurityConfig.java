@@ -37,7 +37,7 @@ public class SecurityConfig {
                         .permitAll())
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
-                        .requestMatchers("/profile/**").fullyAuthenticated()
+                        .requestMatchers("/profile").fullyAuthenticated()
                         .anyRequest().permitAll());
 
         return http.build();

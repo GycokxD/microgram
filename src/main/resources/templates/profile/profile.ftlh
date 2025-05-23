@@ -29,12 +29,14 @@
                     <#else>
                         <img src="/static/images/gender-neutral-user--v2.png" class="profile-img" alt="Аватар">
                 </#if>
-                <div>
-                    <button class="btn btn-outline-secondary btn-sm mt-3" data-bs-toggle="modal"
-                            data-bs-target="#avatarModal">
-                        Изменить аватар
-                    </button>
-                </div>
+                <#if isOwnProfile?? && isOwnProfile>
+                    <div>
+                        <button class="btn btn-outline-secondary btn-sm mt-3" data-bs-toggle="modal"
+                                data-bs-target="#avatarModal">
+                            Изменить аватар
+                        </button>
+                    </div>
+                </#if>
             </div>
             <div class="col-md-4">
                 <h2 class="fw-bold">${user.username}</h2>
@@ -49,9 +51,34 @@
                 </div>
             </div>
             <div class="col-md-4">
-                <button class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#newPostModal">
-                    Добавить публикацию
-                </button>
+                <#if isOwnProfile && isOwnProfile>
+                    <button class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#newPostModal">
+                        Добавить публикацию
+                    </button>
+                    <#else>
+                        <#if isFollowing?? && isFollowing>
+                            <form action="/profile/unfollow/${user.username}" method="post">
+                                <#if _csrf??>
+                                    <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}"
+                                           value="${(_csrf.token)!'csrf-token'}"/>
+                                </#if>
+                                <button class="btn btn-secondary mb-4" type="submit">
+                                    Отписаться
+                                </button>
+                            </form>
+                            <#else>
+                                <form action="/profile/follow/${user.username}" method="post">
+                                    <#if _csrf??>
+                                        <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}"
+                                               value="${(_csrf.token)!'csrf-token'}"/>
+                                    </#if>
+                                    <button class="btn btn-primary mb-4" type="submit">
+                                        Подписаться
+                                    </button>
+                                </form>
+                        </#if>
+
+                </#if>
             </div>
 
         </div>
@@ -62,7 +89,7 @@
                 <div class="col-4">
                     <img src="/images/${post.imageUrl}" class="gallery-img" alt="post" data-bs-toggle="modal"
                          data-bs-target="#postModal" data-img="/images/${post.imageUrl}"
-                         data-caption="${post.caption!""}" data-post-id="${post.id}">
+                         data-caption="${post.caption!""}" data-post-id="${post.id}" data-like-count="${post.likeCount}">
                 </div>
             </#list>
 
@@ -80,12 +107,16 @@
                     <div class="col-md-6 p-3 d-flex flex-column" style="max-height: 90vh; overflow-y: auto;">
                         <p class="fw-bold" id="modalCaption">Описание: </p>
                         <div class="d-flex align-items-center mb-3">
-                            <button class="btn btn-outline-danger me-2" id="likeButton">❤️</button>
+                            <form action="" id="likeForm" method="post">
+                                <#if _csrf??>
+                                    <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}"
+                                           value="${(_csrf.token)!'csrf-token'}"/>
+                                </#if>
+                                <button class="btn btn-outline-danger me-2" id="likeButton" type="submit">❤️</button>
+                            </form>
                             <span id="likeCount">0 лайков</span>
                         </div>
                         <div class="mb-3" id="commentList" style="max-height: 200px; overflow-y: auto;">
-                            <p class="mb-1"><strong>user1:</strong> Классное фото!</p>
-                            <p class="mb-1"><strong>user2:</strong> 🔥🔥🔥</p>
                         </div>
 
                         <form id="commentForm" class="mt-auto" action="/comment" method="post">
