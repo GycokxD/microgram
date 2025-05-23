@@ -42,8 +42,12 @@
                 <h2 class="fw-bold">${user.username}</h2>
                 <div class="d-flex gap-4 my-3">
                     <div><strong>${postCount}</strong> публикации</div>
-                    <div><strong>${followerCount}</strong> подписчики</div>
-                    <div><strong>${followingCount}</strong> подписки</div>
+                    <a href="/profile/${user.username}/followers" class="text-decoration-none text-dark">
+                        <strong>${followerCount}</strong> подписчики
+                    </a>
+                    <a href="/profile/${user.username}/following" class="text-decoration-none text-dark">
+                        <strong>${followingCount}</strong> подписки
+                    </a>
                 </div>
                 <div>
                     <p class="mb-0 fw-semibold">${user.fullName}</p>

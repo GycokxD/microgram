@@ -43,4 +43,8 @@ public interface UserService {
     List<UserDto> searchUsersByNameUsernameOrEmail(String query);
 
     Optional<UserDto> findUserByUsername(String username);
+
+    List<UserDto> getFollowers(String username);
+
+    List<UserDto> getFollowing(String username);
 }

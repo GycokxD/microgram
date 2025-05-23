@@ -95,4 +95,22 @@ public class ProfileController {
         userService.unfollowUser(authentication.getName(), username);
         return "redirect:/profile/" + username;
     }
+
+    @GetMapping("/profile/{username}/followers")
+    public String showFollowers(@PathVariable String username, Model model) {
+        List<UserDto> followers = userService.getFollowers(username);
+        model.addAttribute("users", followers);
+        model.addAttribute("title", "Followers");
+        model.addAttribute("backUrl", "/profile/" + username);
+        return "users/list";
+    }
+
+    @GetMapping("/profile/{username}/following")
+    public String showFollowing(@PathVariable String username, Model model) {
+        List<UserDto> following = userService.getFollowing(username);
+        model.addAttribute("users", following);
+        model.addAttribute("title", "Following");
+        model.addAttribute("backUrl", "/profile/" + username);
+        return "users/list";
+    }
 }

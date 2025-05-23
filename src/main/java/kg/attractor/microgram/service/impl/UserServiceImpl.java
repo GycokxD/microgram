@@ -2,6 +2,7 @@ package kg.attractor.microgram.service.impl;
 
 import kg.attractor.microgram.dto.UserDto;
 import kg.attractor.microgram.exceptions.EmailAlreadyRegisteredException;
+import kg.attractor.microgram.exceptions.UserNotFoundException;
 import kg.attractor.microgram.exceptions.UsernameAlreadyRegisteredException;
 import kg.attractor.microgram.models.Role;
 import kg.attractor.microgram.models.User;
@@ -15,10 +16,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -246,5 +245,32 @@ public class UserServiceImpl implements UserService {
                         .fullName(u.getFullName())
                         .avatarUrl(u.getAvatarUrl())
                         .build());
+    }
+
+    @Override
+    public List<UserDto> getFollowers(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(UserNotFoundException::new);
+        return user.getFollowers().stream()
+                .map(this::convertToDto)
+                .toList();
+    }
+
+    @Override
+    public List<UserDto> getFollowing(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(UserNotFoundException::new);
+        return user.getFollowing().stream()
+                .map(this::convertToDto)
+                .toList();
+    }
+
+    private UserDto convertToDto(User user) {
+        return UserDto.builder()
+                .id(user.getId())
+                .username(user.getUsername())
+                .fullName(user.getFullName())
+                .avatarUrl(user.getAvatarUrl())
+                .build();
     }
 }
