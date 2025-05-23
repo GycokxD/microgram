@@ -115,7 +115,7 @@
     <#assign known = SPRING_SECURITY_CONTEXT?? >
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
-            <a class="navbar-brand" href="/"><i class="bi bi-camera"></i> Microgram</a>
+            <p class="h2"><i class="bi bi-camera"></i> Microgram</p>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>

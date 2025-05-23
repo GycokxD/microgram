@@ -15,7 +15,7 @@
                         <p class="card-text">
                             <strong><i class="bi bi-heart-fill"></i> ${post.likeCount} Likes</strong>
                             <#if post.likedByCurrentUser>
-                        <form action="/posts/unlike/${post.id}" method="post" class="d-inline">
+                        <form action="/posts/like/${post.id}" method="post" class="d-inline">
                             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
                             <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-heart-fill"></i> Unlike</button>
                         </form>
