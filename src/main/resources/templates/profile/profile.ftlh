@@ -157,21 +157,7 @@
             </div>
         </div>
     </div>
-    <script>
-        const modal = document.getElementById('postModal');
-        const modalImage = document.getElementById('modalImage');
-        const modalCaption = document.getElementById('modalCaption');
-        const modalPostId = document.getElementById('comment-post-id')
-
-        modal.addEventListener('show.bs.modal', event => {
-            const trigger = event.relatedTarget;
-            const imgSrc = trigger.getAttribute('data-img');
-            const caption = trigger.getAttribute('data-caption');
-            modalPostId.value = trigger.getAttribute('data-post-id');
-            modalImage.src = imgSrc;
-            modalCaption.textContent += caption;
-        });
-    </script>
+    <script src="/static/scripts/profile.js"></script>
     <#if error??>
         <script>
             window.onload = function () {

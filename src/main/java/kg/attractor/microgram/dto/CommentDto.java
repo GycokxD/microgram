@@ -21,4 +21,5 @@ public class CommentDto {
     @NotBlank
     private String content;
     private LocalDateTime createdAt;
+    private String username;
 }

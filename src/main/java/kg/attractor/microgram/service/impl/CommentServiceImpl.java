@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class CommentServiceImpl implements CommentService {
@@ -38,5 +40,19 @@ public class CommentServiceImpl implements CommentService {
         } else {
             throw new SecurityException("You can only delete comments under your own posts");
         }
+    }
+
+    @Override
+    public List<CommentDto> getCommentsByPostId(Long postId) {
+        List<Comment> comments = commentRepository.findAllByPost_Id(postId);
+        return comments.stream()
+                .map(c -> CommentDto.builder()
+                        .id(c.getId())
+                        .postId(c.getPost().getId())
+                        .content(c.getContent())
+                        .userId(c.getUser().getId())
+                        .username(c.getUser().getUsername())
+                        .build())
+                .toList();
     }
 }
