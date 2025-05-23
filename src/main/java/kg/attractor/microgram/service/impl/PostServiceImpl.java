@@ -78,6 +78,12 @@ public class PostServiceImpl implements PostService {
             postRepository.save(post);
         }
     }
+    @Override
+    public boolean isLiked(Long postId, String email) {
+        User user = userService.findUserByEmail(email);
+        Post post = postRepository.findById(postId).orElseThrow(PostNotFoundException::new);
+        return post.getLikes().contains(user);
+    }
 
 
 

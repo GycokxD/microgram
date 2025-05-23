@@ -89,7 +89,7 @@
                 <div class="col-4">
                     <img src="/images/${post.imageUrl}" class="gallery-img" alt="post" data-bs-toggle="modal"
                          data-bs-target="#postModal" data-img="/images/${post.imageUrl}"
-                         data-caption="${post.caption!""}" data-post-id="${post.id}" data-like-count="${post.likeCount}">
+                         data-caption="${post.caption!""}" data-post-id="${post.id}" data-like-count="${post.likeCount}" data-isLiked="${post.liked?string("true", "false")}">
                 </div>
             </#list>
 
