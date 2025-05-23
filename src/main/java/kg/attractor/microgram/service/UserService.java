@@ -6,6 +6,7 @@ import kg.attractor.microgram.models.User;
 import org.springframework.security.core.Authentication;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface UserService {
     void registerUser(UserDto userDto);
@@ -32,4 +33,14 @@ public interface UserService {
     int getFollowingCount(String email);
 
     List<UserDto> getAllUsers();
+
+    List<UserDto> searchUsersByFullName(String query);
+
+    List<UserDto> searchUsersByUsername(String query);
+
+    List<UserDto> searchUsersByEmail(String query);
+
+    List<UserDto> searchUsersByNameUsernameOrEmail(String query);
+
+    Optional<UserDto> findUserByUsername(String username);
 }

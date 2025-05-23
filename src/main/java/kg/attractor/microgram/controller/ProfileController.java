@@ -6,26 +6,27 @@ import kg.attractor.microgram.exceptions.UserNotFoundException;
 import kg.attractor.microgram.service.PostService;
 import kg.attractor.microgram.service.UserService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @Controller
 @RequestMapping()
 @RequiredArgsConstructor
+@Slf4j
 public class ProfileController {
     private final UserService userService;
     private final PostService postService;
 
     @GetMapping("search")
-    public String search(Model model) {
-        model.addAttribute("users", userService.getAllUsers());
+    public String searchUsers(@RequestParam(name = "query", required = false) String query, Model model) {
+        log.debug("Search request with query: {}", query);
+        model.addAttribute("query", query);
+        model.addAttribute("users", userService.searchUsersByNameUsernameOrEmail(query));
         return "search/search";
     }
 

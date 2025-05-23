@@ -10,14 +10,19 @@ import kg.attractor.microgram.repository.UserRepository;
 import kg.attractor.microgram.service.RoleService;
 import kg.attractor.microgram.service.UserService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final PostRepository postRepository;
@@ -151,5 +156,95 @@ public class UserServiceImpl implements UserService {
                         .roleId(user.getRole().getId())
                         .build())
                 .toList();
+    }
+
+    @Override
+    public List<UserDto> searchUsersByFullName(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            log.debug("Full name search query is empty, returning empty list");
+            return List.of();
+        }
+        String searchPattern = "%" + query.trim().toLowerCase() + "%";
+        log.debug("Searching users by full name with query: {}", query);
+        return userRepository.findByFullNameContainingIgnoreCase(searchPattern)
+                .stream()
+                .map(u -> UserDto.builder()
+                        .id(u.getId())
+                        .username(u.getUsername())
+                        .fullName(u.getFullName())
+                        .avatarUrl(u.getAvatarUrl())
+                        .build())
+                .toList();
+    }
+
+    @Override
+    public List<UserDto> searchUsersByUsername(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            log.debug("Username search query is empty, returning empty list");
+            return List.of();
+        }
+        String searchPattern = "%" + query.trim().toLowerCase() + "%";
+        log.debug("Searching users by username with query: {}", query);
+        return userRepository.findByUsernameContainingIgnoreCase(searchPattern)
+                .stream()
+                .map(u -> UserDto.builder()
+                        .id(u.getId())
+                        .username(u.getUsername())
+                        .fullName(u.getFullName())
+                        .avatarUrl(u.getAvatarUrl())
+                        .build())
+                .toList();
+    }
+
+    @Override
+    public List<UserDto> searchUsersByEmail(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            log.debug("Email search query is empty, returning empty list");
+            return List.of();
+        }
+        String searchPattern = "%" + query.trim().toLowerCase() + "%";
+        log.debug("Searching users by email with query: {}", query);
+        return userRepository.findByEmailContainingIgnoreCase(searchPattern)
+                .stream()
+                .map(u -> UserDto.builder()
+                        .id(u.getId())
+                        .username(u.getUsername())
+                        .fullName(u.getFullName())
+                        .avatarUrl(u.getAvatarUrl())
+                        .build())
+                .toList();
+    }
+
+    @Override
+    public List<UserDto> searchUsersByNameUsernameOrEmail(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            log.debug("Combined search query is empty, returning empty list");
+            return List.of();
+        }
+        String searchPattern = "%" + query.trim().toLowerCase() + "%";
+        log.debug("Combined search with query: {}", query);
+        List<UserDto> results = userRepository.findByNameUsernameOrEmailContainingIgnoreCase(searchPattern)
+                .stream()
+                .map(u -> UserDto.builder()
+                        .id(u.getId())
+                        .username(u.getUsername())
+                        .fullName(u.getFullName())
+                        .avatarUrl(u.getAvatarUrl())
+                        .build())
+                .toList();
+        log.debug("Found {} unique users for query: {}", results.size(), query);
+        return results;
+    }
+
+    @Override
+    public Optional<UserDto> findUserByUsername(String username) {
+        log.debug("Finding user by username: {}", username);
+        return userRepository.findByUsername(username)
+                .map(u -> UserDto.builder()
+                        .id(u.getId())
+                        .username(u.getUsername())
+                        .fullName(u.getFullName())
+                        .avatarUrl(u.getAvatarUrl())
+                        .build());
     }
 }
