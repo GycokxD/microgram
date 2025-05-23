@@ -2,6 +2,7 @@ package kg.attractor.microgram.service.impl;
 
 import kg.attractor.microgram.dto.UserDto;
 import kg.attractor.microgram.exceptions.EmailAlreadyRegisteredException;
+import kg.attractor.microgram.exceptions.UsernameAlreadyRegisteredException;
 import kg.attractor.microgram.models.Role;
 import kg.attractor.microgram.models.User;
 import kg.attractor.microgram.repository.PostRepository;
@@ -27,15 +28,20 @@ public class UserServiceImpl implements UserService {
     public void registerUser(UserDto userDto) {
         Role role = roleService.findRoleByName("user");
         if (!userRepository.existsByEmail(userDto.getEmail())) {
-            User user = User.builder()
-                    .username(userDto.getUsername())
-                    .password(passwordEncoder.encode(userDto.getPassword()))
-                    .email(userDto.getEmail())
-                    .fullName(userDto.getFullName())
-                    .role(role)
-                    .enabled(true)
-                    .build();
-            userRepository.save(user);
+            if (!userRepository.existsByUsername(userDto.getUsername())) {
+                User user = User.builder()
+                        .username(userDto.getUsername())
+                        .password(passwordEncoder.encode(userDto.getPassword()))
+                        .email(userDto.getEmail())
+                        .fullName(userDto.getFullName())
+                        .role(role)
+                        .enabled(true)
+                        .build();
+                userRepository.save(user);
+            } else {
+                throw new UsernameAlreadyRegisteredException();
+            }
+
         } else {
             throw new EmailAlreadyRegisteredException();
         }

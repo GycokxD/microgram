@@ -3,6 +3,7 @@ package kg.attractor.microgram.controller;
 import jakarta.validation.Valid;
 import kg.attractor.microgram.dto.UserDto;
 import kg.attractor.microgram.exceptions.EmailAlreadyRegisteredException;
+import kg.attractor.microgram.exceptions.UsernameAlreadyRegisteredException;
 import kg.attractor.microgram.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
@@ -32,7 +33,7 @@ public class AuthController {
             try {
                 userService.registerUser(userDto);
                 return "redirect:/auth/login";
-            } catch (EmailAlreadyRegisteredException e) {
+            } catch (EmailAlreadyRegisteredException | UsernameAlreadyRegisteredException e) {
                 model.addAttribute("error", e.getMessage());
                 model.addAttribute("userDto", userDto);
                 return "auth/register";
