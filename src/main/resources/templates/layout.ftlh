@@ -112,6 +112,7 @@
         </style>
     </head>
     <body>
+    <#assign known = SPRING_SECURITY_CONTEXT?? >
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
             <a class="navbar-brand" href="/"><i class="bi bi-camera"></i> Microgram</a>
@@ -130,10 +131,15 @@
                         <a class="nav-link ${(active == "search")?string("active", "")}" href="/search"><i class="bi bi-search"></i> Search</a>
                     </li>
                 </ul>
-                <form action="/logout" method="post" class="d-flex">
-                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                    <button class="btn btn-outline-danger" type="submit"><i class="bi bi-box-arrow-right"></i> Logout</button>
-                </form>
+                <#if known>
+                    <form action="/logout" method="post" class="d-flex">
+                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                        <button class="btn btn-outline-danger" type="submit"><i class="bi bi-box-arrow-right"></i> Logout</button>
+                    </form>
+                    <#else>
+                        <a href="/auth/login" class="btn btn-primary">Login</a>
+                </#if>
+
             </div>
         </div>
     </nav>

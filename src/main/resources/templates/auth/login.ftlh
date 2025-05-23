@@ -1,17 +1,17 @@
 <#import "../layout.ftlh" as layout>
 <@layout.layout title="Log In" active="">
+    <#if error??>
+        <div id="errorAlert" class="alert alert-danger alert-custom" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 1050;">
+            <strong>${error}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </#if>
     <div class="d-flex justify-content-center align-items-center vh-100">
         <div class="card p-4">
             <div class="logo mb-4">Microgram</div>
             <form action="/auth/login" method="POST">
                 <#if _csrf??>
                     <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}" value="${(_csrf.token)!'csrf-token'}"/>
-                </#if>
-                <#if error??>
-                    <div id="errorAlert" class="alert alert-danger alert-custom" role="alert">
-                        <strong>${error}</strong>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
                 </#if>
                 <div class="mb-3">
                     <input type="text" class="form-control" name="username" placeholder="Username or Email" required>

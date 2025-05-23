@@ -31,14 +31,13 @@ public class SecurityConfig {
                         .loginProcessingUrl("/auth/login")
                         .defaultSuccessUrl("/profile")
                         .failureUrl("/auth/login?error=true")
-//                        .successHandler()
                         .permitAll())
                 .logout(logout -> logout
                         .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
                         .permitAll())
-//                .csrf(AbstractHttpConfigurer::disable)
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
+                        .requestMatchers("/profile/**").fullyAuthenticated()
                         .anyRequest().permitAll());
 
         return http.build();

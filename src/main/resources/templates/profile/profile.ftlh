@@ -1,83 +1,186 @@
 <#import "../layout.ftlh" as layout>
-<@layout.layout title="Profile" active="profile">
-    <div class="container">
-        <div class="card mb-4">
-            <div class="row g-0">
-                <div class="col-md-4 text-center p-4">
-                    <img src="${(user.avatarUrl)!'/images/default-avatar.png'}" class="rounded-circle mb-3" alt="Avatar" style="width: 150px; height: 150px; object-fit: cover;">
-                    <h5 class="card-title">${user.fullName!user.username}</h5>
-                    <p class="card-text text-muted">${(user.bio)!'No bio available'}</p>
-                    <div class="d-flex justify-content-center gap-3 mb-3">
-                        <div><strong>${postCount}</strong> Posts</div>
-                        <div><strong>${followerCount}</strong> Followers</div>
-                        <div><strong>${followingCount}</strong> Following</div>
-                    </div>
-                    <#if isOwnProfile>
-                        <a href="/profile/edit" class="btn btn-primary"><i class="bi bi-pencil"></i> Edit Profile</a>
-                        <form action="/logout" method="post" class="d-inline">
-                            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                            <button type="submit" class="btn btn-secondary"><i class="bi bi-box-arrow-right"></i> Logout</button>
-                        </form>
+<@layout.layout title="Profile">
+    <style>
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #0d6efd;
+        }
+        .gallery-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            cursor: pointer;
+        }
+    </style>
+    <#if error??>
+        <div id="errorAlert" class="alert alert-danger alert-custom" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 1050;">
+            <strong>${error}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </#if>
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <#if user.avatarUrl??>
+                    <img src="/images/${user.avatarUrl}" class="profile-img" alt="Аватар">
                     <#else>
-                        <#if isFollowing>
-                            <form action="/profile/unfollow/${user.username}" method="post">
-                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                                <button type="submit" class="btn btn-warning"><i class="bi bi-person-dash"></i> Unfollow</button>
-                            </form>
-                        <#else>
-                            <form action="/profile/follow/${user.username}" method="post">
-                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                                <button type="submit" class="btn btn-success"><i class="bi bi-person-plus"></i> Follow</button>
-                            </form>
-                        </#if>
-                    </#if>
+                        <img src="/static/images/gender-neutral-user--v2.png" class="profile-img" alt="Аватар">
+                </#if>
+                <div>
+                    <button class="btn btn-outline-secondary btn-sm mt-3" data-bs-toggle="modal"
+                            data-bs-target="#avatarModal">
+                        Изменить аватар
+                    </button>
                 </div>
-                <div class="col-md-8 p-4">
-                    <h3>Posts</h3>
-                    <#if posts?? && posts?size gt 0>
-                        <div class="row">
-                            <#list posts as post>
-                                <div class="col-md-4 mb-3">
-                                    <div class="card">
-                                        <img src="${post.imageUrl}" class="card-img-top" alt="Post" style="height: 200px; object-fit: cover;">
-                                        <div class="card-body">
-                                            <p class="card-text">${(post.caption)!'No caption'}</p>
-                                            <p class="card-text">
-                                                <small class="text-muted">${post.createdAt?datetime}</small>
-                                            </p>
-                                            <#if isOwnProfile>
-                                                <form action="/post/delete/${post.id}" method="post">
-                                                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Delete</button>
-                                                </form>
-                                            </#if>
-                                        </div>
-                                    </div>
-                                </div>
-                            </#list>
+            </div>
+            <div class="col-md-4">
+                <h2 class="fw-bold">${user.username}</h2>
+                <div class="d-flex gap-4 my-3">
+                    <div><strong>${postCount}</strong> публикации</div>
+                    <div><strong>${followerCount}</strong> подписчики</div>
+                    <div><strong>${followingCount}</strong> подписки</div>
+                </div>
+                <div>
+                    <p class="mb-0 fw-semibold">${user.fullName}</p>
+                    <p>${user.bio!""}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary mb-4" data-bs-toggle="modal" data-bs-target="#newPostModal">
+                    Добавить публикацию
+                </button>
+            </div>
+
+        </div>
+
+        <hr class="my-5">
+        <div class="row g-2">
+            <#list posts as post>
+                <div class="col-4">
+                    <img src="/images/${post.imageUrl}" class="gallery-img" alt="post" data-bs-toggle="modal"
+                         data-bs-target="#postModal" data-img="/images/${post.imageUrl}"
+                         data-caption="${post.caption!""}" data-post-id="${post.id}">
+                </div>
+            </#list>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="postModal" tabindex="-1" aria-labelledby="postModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-body p-0 d-flex flex-column flex-md-row">
+                    <div class="col-md-6">
+                        <img id="modalImage" src="" class="w-100 h-100" style="object-fit: cover;"
+                             alt="Просмотр изображения">
+                    </div>
+                    <div class="col-md-6 p-3 d-flex flex-column" style="max-height: 90vh; overflow-y: auto;">
+                        <p class="fw-bold" id="modalCaption">Описание: </p>
+                        <div class="d-flex align-items-center mb-3">
+                            <button class="btn btn-outline-danger me-2" id="likeButton">❤️</button>
+                            <span id="likeCount">0 лайков</span>
                         </div>
-                    <#else>
-                        <p class="text-muted">No posts available.</p>
-                    </#if>
-                    <#if isOwnProfile>
-                        <h3 class="mt-4">Create a New Post</h3>
-                        <div class="card p-4">
-                            <form action="/post/create" method="post" enctype="multipart/form-data">
-                                <div class="mb-3">
-                                    <label for="file" class="form-label">Image</label>
-                                    <input type="file" class="form-control" id="file" name="file" required>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="caption" class="form-label">Caption</label>
-                                    <textarea class="form-control" id="caption" name="caption" rows="3"></textarea>
-                                </div>
-                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
-                                <button type="submit" class="btn btn-primary"><i class="bi bi-upload"></i> Post</button>
-                            </form>
+                        <div class="mb-3" id="commentList" style="max-height: 200px; overflow-y: auto;">
+                            <p class="mb-1"><strong>user1:</strong> Классное фото!</p>
+                            <p class="mb-1"><strong>user2:</strong> 🔥🔥🔥</p>
                         </div>
-                    </#if>
+
+                        <form id="commentForm" class="mt-auto" action="/comment" method="post">
+                            <#if _csrf??>
+                                <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}"
+                                       value="${(_csrf.token)!'csrf-token'}"/>
+                            </#if>
+                            <div class="input-group">
+                                <input type="hidden" value="" id="comment-post-id" name="postId">
+                                <input type="text" class="form-control" id="commentInput" name="content"
+                                       placeholder="Добавьте комментарий..." required>
+                                <button class="btn btn-primary" type="submit">Отправить</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+    <div class="modal fade" id="newPostModal" tabindex="-1" aria-labelledby="newPostModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="newPostForm" enctype="multipart/form-data" method="post" action="/posts">
+                    <#if _csrf??>
+                        <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}"
+                               value="${(_csrf.token)!'csrf-token'}"/>
+                    </#if>
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="newPostModalLabel">Добавить новую публикацию</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label for="postImage" class="form-label">Выберите изображение</label>
+                        <input class="form-control mb-3" type="file" accept="image/*" id="postImage" name="file"
+                               required>
+
+                        <label for="postDescription" class="form-label">Описание</label>
+                        <textarea class="form-control" id="postDescription" name="caption" rows="3"
+                                  placeholder="Введите описание..."></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Добавить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="avatarModal" tabindex="-1" aria-labelledby="avatarModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="avatarForm" action="/images" method="post" enctype="multipart/form-data">
+                    <#if _csrf??>
+                        <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}"
+                               value="${(_csrf.token)!'csrf-token'}"/>
+                    </#if>
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="avatarModalLabel">Обновить аватар</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input class="form-control" type="file" accept="image/*" id="avatarInput" required name="file">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        const modal = document.getElementById('postModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalPostId = document.getElementById('comment-post-id')
+
+        modal.addEventListener('show.bs.modal', event => {
+            const trigger = event.relatedTarget;
+            const imgSrc = trigger.getAttribute('data-img');
+            const caption = trigger.getAttribute('data-caption');
+            modalPostId.value = trigger.getAttribute('data-post-id');
+            modalImage.src = imgSrc;
+            modalCaption.textContent += caption;
+        });
+    </script>
+    <#if error??>
+        <script>
+            window.onload = function () {
+                const alert = document.getElementById('errorAlert');
+                alert.classList.add('show');
+                setTimeout(function () {
+                    alert.remove()
+                }, 5000);
+            };
+        </script>
+    </#if>
 </@layout.layout>
