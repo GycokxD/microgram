@@ -131,6 +131,15 @@
                                 <button class="btn btn-primary" type="submit">Отправить</button>
                             </div>
                         </form>
+                        <#if isOwnProfile?? && isOwnProfile>
+                            <form action="" method="post" id="deleteForm">
+                                <#if _csrf??>
+                                    <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}"
+                                           value="${(_csrf.token)!'csrf-token'}"/>
+                                </#if>
+                                <button type="submit" class="btn btn-danger mt-3">Удалить пост</button>
+                            </form>
+                        </#if>
                     </div>
                 </div>
             </div>

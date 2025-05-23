@@ -5,7 +5,7 @@
     const modalPostId = document.getElementById('comment-post-id');
     const commentList = document.getElementById('commentList');
     const likeForm = document.getElementById("likeForm");
-    const likeButton = document.getElementById('likeButton');
+    const deleteForm = document.getElementById('deleteForm');
 
     modal.addEventListener('show.bs.modal', async event => {
     const trigger = event.relatedTarget;
@@ -14,7 +14,10 @@
     const postId = trigger.getAttribute('data-post-id');
     const likeCount = trigger.getAttribute("data-like-count");
     document.getElementById('likeCount').textContent = likeCount + " лайков";
-    likeForm.action = `posts/like/${postId}`;
+    likeForm.action = `/posts/like/${postId}`;
+    if (deleteForm) {
+        deleteForm.action = `/posts/delete/${postId}`;
+    }
     modalPostId.value = postId;
     modalImage.src = imgSrc;
     modalCaption.textContent += caption;
