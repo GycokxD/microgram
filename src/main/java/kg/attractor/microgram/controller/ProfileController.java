@@ -41,7 +41,7 @@ public class ProfileController {
         String currentUserEmail = authentication == null ? "" : authentication.getName();
         UserDto user = userService.getUserByUsername(username);
         if (user == null) {
-            throw new UserNotFoundException();
+            return "redirect:/profile";
         }
         return showProfile(user.getEmail(), currentUserEmail, model);
     }
