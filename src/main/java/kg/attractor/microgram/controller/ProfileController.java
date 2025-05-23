@@ -2,6 +2,7 @@ package kg.attractor.microgram.controller;
 
 import kg.attractor.microgram.dto.PostDto;
 import kg.attractor.microgram.dto.UserDto;
+import kg.attractor.microgram.exceptions.UserNotFoundException;
 import kg.attractor.microgram.service.PostService;
 import kg.attractor.microgram.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -36,10 +37,10 @@ public class ProfileController {
 
     @GetMapping("/profile/{username}")
     public String showUserProfile(@PathVariable String username, Authentication authentication, Model model) {
-        String currentUserEmail = authentication.getName();
+        String currentUserEmail = authentication == null ? "" : authentication.getName();
         UserDto user = userService.getUserByUsername(username);
         if (user == null) {
-            return "redirect:/profile";
+            throw new UserNotFoundException();
         }
         return showProfile(user.getEmail(), currentUserEmail, model);
     }
@@ -49,17 +50,20 @@ public class ProfileController {
         if (user == null) {
             return "redirect:/profile";
         }
-
         List<PostDto> posts = postService.getPostsByUserEmail(profileEmail);
         int postCount = userService.getPostCount(profileEmail);
         int followerCount = userService.getFollowerCount(profileEmail);
         int followingCount = userService.getFollowingCount(profileEmail);
         boolean isOwnProfile = profileEmail.equals(currentUserEmail);
-        boolean isFollowing = isOwnProfile ? false : userService.findUserByEmail(currentUserEmail)
-                .getFollowing()
-                .stream()
-                .anyMatch(u -> u.getEmail().equals(profileEmail));
-
+        boolean isFollowing;
+        if (!currentUserEmail.isBlank()) {
+            isFollowing = isOwnProfile ? false : userService.findUserByEmail(currentUserEmail)
+                    .getFollowing()
+                    .stream()
+                    .anyMatch(u -> u.getEmail().equals(profileEmail));
+        } else {
+            isFollowing = false;
+        }
         model.addAttribute("user", user);
         model.addAttribute("posts", posts);
         model.addAttribute("postCount", postCount);

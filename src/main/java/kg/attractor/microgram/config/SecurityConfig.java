@@ -2,6 +2,7 @@ package kg.attractor.microgram.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -37,6 +38,10 @@ public class SecurityConfig {
                         .permitAll())
                 .httpBasic(Customizer.withDefaults())
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
+                        .requestMatchers(HttpMethod.POST, "/profile/**").fullyAuthenticated()
+                        .requestMatchers(HttpMethod.POST, "/comment/**").fullyAuthenticated()
+                        .requestMatchers(HttpMethod.POST, "/images/**").fullyAuthenticated()
+                        .requestMatchers(HttpMethod.POST, "/posts/**").fullyAuthenticated()
                         .requestMatchers("/profile").fullyAuthenticated()
                         .anyRequest().permitAll());
 
