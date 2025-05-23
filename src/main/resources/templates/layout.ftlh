@@ -125,7 +125,7 @@
                         <a class="nav-link ${(active == "profile")?string("active", "")}" href="/profile"><i class="bi bi-person"></i> Profile</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link ${(active == "feed")?string("active", "")}" href="/profile/feed"><i class="bi bi-collection"></i> Feed</a>
+                        <a class="nav-link ${(active == "feed")?string("active", "")}" href="/feed"><i class="bi bi-collection"></i> Feed</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link ${(active == "search")?string("active", "")}" href="/search"><i class="bi bi-search"></i> Search</a>

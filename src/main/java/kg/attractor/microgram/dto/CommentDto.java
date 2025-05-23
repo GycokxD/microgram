@@ -22,4 +22,5 @@ public class CommentDto {
     private String content;
     private LocalDateTime createdAt;
     private String username;
+    private boolean ownComment;
 }
