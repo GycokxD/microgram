@@ -1,5 +1,6 @@
 package kg.attractor.microgram.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import kg.attractor.microgram.dto.CommentDto;
 import kg.attractor.microgram.service.CommentService;
@@ -21,13 +22,17 @@ public class CommentController {
 
     @PostMapping
     public String addComment(@Valid CommentDto commentDto, BindingResult bindingResult,
-                             Model model, Authentication auth, RedirectAttributes redirectAttributes) {
+                             Model model, Authentication auth, RedirectAttributes redirectAttributes,
+                             HttpServletRequest request) {
+        String requestHeader = request.getHeader("Referer");
+        String linkFrom = requestHeader.substring(requestHeader.indexOf("8089")).substring(4 );
         if (!bindingResult.hasErrors()) {
             commentService.createComment(commentDto, auth);
         } else {
             redirectAttributes.addFlashAttribute("error", "Комментарий не может быть пустым или некорректным!");
         }
-        return "redirect:/profile";
+
+        return "redirect:" + linkFrom;
     }
 
     @PostMapping("delete/{commentId}")

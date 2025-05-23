@@ -1,5 +1,6 @@
 package kg.attractor.microgram.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import kg.attractor.microgram.service.PostService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
@@ -44,9 +45,11 @@ public class PostController {
     }
 
     @PostMapping("like/{postId}")
-    public String likePost(@PathVariable Long postId, Authentication auth) {
+    public String likePost(@PathVariable Long postId, Authentication auth, HttpServletRequest request) {
+        String requestHeader = request.getHeader("Referer");
+        String linkFrom = requestHeader.substring(requestHeader.indexOf("8089")).substring(4 );
         postService.likePost(postId, auth.getName());
-        return "redirect:/profile";
+        return "redirect:" + linkFrom;
     }
 
 }
