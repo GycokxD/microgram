@@ -16,4 +16,5 @@ public class PostDto {
     private String caption;
     private LocalDateTime createdAt;
     private int likeCount;
+    private boolean liked;
 }

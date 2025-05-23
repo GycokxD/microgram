@@ -62,9 +62,17 @@ public class ProfileController {
                     .getFollowing()
                     .stream()
                     .anyMatch(u -> u.getEmail().equals(profileEmail));
+            for (PostDto post : posts) {
+                if (postService.isLiked(post.getId(), currentUserEmail)) {
+                    post.setLiked(true);
+                }
+            }
         } else {
             isFollowing = false;
         }
+//        if (!currentUserEmail.isBlank()) {
+//
+//        }
         model.addAttribute("user", user);
         model.addAttribute("posts", posts);
         model.addAttribute("postCount", postCount);

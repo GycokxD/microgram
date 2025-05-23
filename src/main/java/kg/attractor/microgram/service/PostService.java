@@ -19,6 +19,8 @@ public interface PostService {
 
     void likePost(Long postId, String email);
 
+    boolean isLiked(Long postId, String email);
+
     int getLikeCount(Long postId);
 
     List<CommentDto> getCommentsByPostId(Long postId);

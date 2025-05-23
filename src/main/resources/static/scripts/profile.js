@@ -6,6 +6,7 @@
     const commentList = document.getElementById('commentList');
     const likeForm = document.getElementById("likeForm");
     const deleteForm = document.getElementById('deleteForm');
+    const likeButton = document.getElementById('likeButton');
 
     modal.addEventListener('show.bs.modal', async event => {
     const trigger = event.relatedTarget;
@@ -13,6 +14,12 @@
     const caption = trigger.getAttribute('data-caption');
     const postId = trigger.getAttribute('data-post-id');
     const likeCount = trigger.getAttribute("data-like-count");
+    const isLiked = trigger.getAttribute("data-isLiked") === "true";
+    if (isLiked) {
+        likeButton.className = "btn btn-danger me-2";
+    } else {
+        likeButton.className = "btn btn-outline-danger me-2";
+    }
     document.getElementById('likeCount').textContent = likeCount + " лайков";
     likeForm.action = `/posts/like/${postId}`;
     if (deleteForm) {
