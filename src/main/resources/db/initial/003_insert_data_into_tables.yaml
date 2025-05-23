@@ -7,8 +7,8 @@ databaseChangeLog:
             sql: |
               -- Вставка тестового пользователя (пароль "password" зашифрован через BCrypt)
               INSERT INTO users (username, email, password, full_name, role_id, enabled, created_at)
-              VALUES ('testuser1', 'test1@example.com', '$2a$10$0T/4b3f3Q8Y8Z6z7X9Y8Yu8Z8Y8Z8Y8Z8Y8Z8Y8Z8Y8Z8Y8Z8Y8Z8', 'Test User 1', 1, true, CURRENT_TIMESTAMP),
-                     ('testuser2', 'test2@example.com', '$2a$10$0T/4b3f3Q8Y8Z6z7X9Y8Yu8Z8Y8Z8Y8Z8Y8Z8Y8Z8Y8Z8Y8Z8Y8Z8', 'Test User 2', 1, true, CURRENT_TIMESTAMP);
+              VALUES ('testuser1', 'test1@example.com', '$2a$12$3b733./88a0hgvSyJydnF./n7gLkpbVPf5EB4QiC6N9./Z0lcsR3a', 'Test User 1', 1, true, CURRENT_TIMESTAMP),
+                     ('testuser2', 'test2@example.com', '$2a$12$3b733./88a0hgvSyJydnF./n7gLkpbVPf5EB4QiC6N9./Z0lcsR3a', 'Test User 2', 1, true, CURRENT_TIMESTAMP);
               
               -- Вставка тестовых постов
               INSERT INTO posts (user_id, image_url, caption, created_at)

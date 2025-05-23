@@ -14,7 +14,7 @@
                     <input type="hidden" name="${(_csrf.parameterName)!'csrf-param-name'}" value="${(_csrf.token)!'csrf-token'}"/>
                 </#if>
                 <div class="mb-3">
-                    <input type="text" class="form-control" name="username" placeholder="Username or Email" required>
+                    <input type="text" class="form-control" name="username" placeholder="Email" required>
                 </div>
                 <div class="mb-3">
                     <input type="password" class="form-control" name="password" placeholder="Password" required>
